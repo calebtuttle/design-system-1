@@ -1,0 +1,45 @@
+{
+  "name": "dayfox-ds",
+  "version": "0.1.0",
+  "description": "Lightweight, CVD-safe personal design system and component library inspired by Dayfox Crisp and calebtuttle.github.io",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "css/",
+    "dist/",
+    "js/",
+    "charts/",
+    "react/",
+    "README.md"
+  ],
+  "exports": {
+    "./css": "./dist/ds.min.css",
+    "./css/raw": "./css/index.css",
+    "./tokens": "./css/tokens.css",
+    "./fonts": "./css/fonts.css",
+    "./widgets": "./js/widgets.js",
+    "./charts": "./charts/index.js",
+    "./charts/tokens": "./charts/tokens.js",
+    "./react": "./react/index.ts"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "check": "npm run build && npm run verify"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^7.0.2"
+  }
+}

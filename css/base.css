@@ -1,0 +1,84 @@
+/* dayfox-ds · Minimal Reset, Base Typography, Links & Focus Rings */
+
+@layer ds.base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ds-bg);
+    color: var(--ds-fg);
+    font-family: var(--ds-font-sans);
+    font-size: var(--ds-text-base);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-style: normal;
+    color: var(--ds-primary);
+  }
+
+  a {
+    color: var(--ds-primary);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 160ms ease, color 160ms ease;
+  }
+
+  a:hover,
+  a:focus-visible {
+    text-decoration-color: currentColor;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ds-ring);
+    outline-offset: 2px;
+  }
+
+  :where(button, input, select, textarea) {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  :where(.ds-mono) {
+    font-family: var(--ds-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(.ds-num) {
+    font-family: var(--ds-font-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  :where(.ds-muted) {
+    color: var(--ds-fg-muted);
+  }
+
+  .ds-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

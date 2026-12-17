@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dayfox-ds · Personal Design System Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../dist/ds.min.css" />
+  <style>
+    /* Minimal docs-only helpers (zero component overrides) */
+    .docs-swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 10px; }
+    .docs-swatch { border: 1px solid var(--ds-border); border-radius: var(--ds-radius); background: var(--ds-surface); overflow: hidden; }
+    .docs-swatch-bar { height: 42px; border-bottom: 1px solid var(--ds-border); }
+    .docs-swatch-meta { padding: 8px 10px; font-size: 12px; }
+    .docs-swatch-hex { font-family: var(--ds-font-mono); font-size: 11px; color: var(--ds-fg-muted); }
+    .docs-cvd-deut { filter: url(#cvd-deut); }
+    .docs-cvd-prot { filter: url(#cvd-prot); }
+    .docs-cvd-trit { filter: url(#cvd-trit); }
+    .docs-cvd-gray { filter: grayscale(1); }
+  </style>
+</head>
+<body>
+  <!-- CVD simulation filters (Machado / Vienot matrices) for live accessibility auditing -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="cvd-deut">
+        <feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0 0.280085 0.672501 0.047413 0 0 -0.011820 0.042940 0.968881 0 0 0 0 0 1 0" />
+      </filter>
+      <filter id="cvd-prot">
+        <feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0 0.114503 0.786281 0.099216 0 0 -0.003882 -0.048116 1.051998 0 0 0 0 0 1 0" />
+      </filter>
+      <filter id="cvd-trit">
+        <feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0 -0.078411 0.930809 0.147602 0 0 0.004733 0.691367 0.303900 0 0 0 0 0 1 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="docsRoot">
+    <header class="ds-topbar">
+      <div class="ds-topbar-inner">
+        <a href="./index.html" class="ds-brand"><span class="ds-brand-mark" aria-hidden="true"></span>dayfox-ds</a>
+        <nav class="ds-nav" aria-label="Documentation sections">
+          <a href="#tokens" class="ds-nav-link is-active">Tokens</a>
+          <a href="#feedback" class="ds-nav-link">Feedback</a>
+          <a href="#forms" class="ds-nav-link">Controls</a>
+          <a href="#data" class="ds-nav-link">Data &amp; Overlays</a>
+          <a href="#charts" class="ds-nav-link">Charts</a>
+          <a href="./examples/finance.html" class="ds-nav-link">Finance Demo</a>
+          <a href="./examples/household.html" class="ds-nav-link">Household Demo</a>
+        </nav>
+        <div class="ds-row">
+          <div class="ds-tabs" role="group" aria-label="Density mode">
+            <button type="button" class="ds-tab is-active" data-ds-density="medium" aria-pressed="true">Medium</button>
+            <button type="button" class="ds-tab" data-ds-density="compact" aria-pressed="false">Compact</button>
+          </div>
+          <label class="ds-sr-only" for="cvdSelect">Vision simulation</label>
+          <select id="cvdSelect" class="ds-select" style="width:auto;padding-top:4px;padding-bottom:4px;font-size:12px">
+            <option value="normal">Vision: Normal</option>
+            <option value="deut">Deuteranopia</option>
+            <option value="prot">Protanopia</option>
+            <option value="trit">Tritanopia</option>
+            <option value="gray">Grayscale</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main class="ds-container ds-stack">
+      <div class="ds-page-head" style="margin-bottom:4px">
+        <div>
+          <h1 class="ds-page-title">Dayfox Crisp Design System</h1>
+          <p class="ds-page-sub">Lightweight, CVD-safe CSS &amp; SVG component library for plain HTML and React + TypeScript</p>
+        </div>
+        <span class="ds-head-meta">Core CSS <strong>&lt;5 KB gz</strong> · Zero Pills</span>
+      </div>
+
+      <!-- Tokens & Palette -->
+      <section id="tokens" class="ds-card">
+        <div class="ds-card-head">
+          <div>
+            <h2 class="ds-card-title">Color Tokens &amp; CVD-Safe Chart Series</h2>
+            <p class="ds-card-desc">All text colors satisfy WCAG AA (&ge; 4.5:1) against both #FFFFFF and #F8F6F3. Warm Stone (#BDAE9B) is reserved strictly for graphical fills.</p>
+          </div>
+          <div class="ds-legend">
+            <span class="ds-legend-item"><span class="ds-legend-swatch" style="background:var(--ds-chart-1)"></span>1 · Navy</span>
+            <span class="ds-legend-item"><span class="ds-legend-swatch" style="background:var(--ds-chart-2)"></span>2 · Cobalt</span>
+            <span class="ds-legend-item"><span class="ds-legend-swatch" style="background:var(--ds-chart-3)"></span>3 · Teal</span>
+            <span class="ds-legend-item"><span class="ds-legend-swatch ds-legend-swatch-stone"></span>4 · Stone</span>
+            <span class="ds-legend-item"><span class="ds-legend-line-dashed"></span>Threshold</span>
+          </div>
+        </div>
+        <div class="docs-swatch-grid" id="swatchGrid"></div>
+      </section>
+
+      <!-- Typography & Links -->
+      <section class="ds-grid ds-grid-2">
+        <div class="ds-card">
+          <div class="ds-card-head">
+            <div>
+              <h2 class="ds-card-title">Typography Hierarchy</h2>
+              <p class="ds-card-desc">Upright display titles, sentence-case UI headings, and tabular JetBrains Mono numerals</p>
+            </div>
+          </div>
+          <div class="ds-stack" style="gap:12px">
+            <div>
+              <div class="ds-page-title" style="font-size:1.65rem">Newsreader Display Heading</div>
+              <p class="ds-page-sub">Upright muted subtitle with 4px top margin — zero italics on subheaders or descriptions.</p>
+            </div>
+            <div>
+              <div class="ds-card-title">Inter Card Heading (15px, weight 600, Navy)</div>
+              <p class="ds-card-desc">Clean 14px UI body copy for dashboards, ledgers, household ops, and technical notes. Visit <a href="./examples/finance.html">the Finance Dashboard</a> or <a href="./examples/household.html">Hearth Household Ops</a> to inspect live link hover underlines.</p>
+            </div>
+            <div class="ds-row" style="justify-content:space-between;padding-top:6px;border-top:1px solid var(--ds-border)">
+              <span class="ds-muted" style="font-size:12px">Tabular Numerals</span>
+              <span class="ds-mono" style="color:var(--ds-primary);font-weight:500">$398,650.42 · +12.4% · 2036-12-17</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Part Anti-Pill Feedback System -->
+        <div id="feedback" class="ds-card">
+          <div class="ds-card-head">
+            <div>
+              <h2 class="ds-card-title">4-Part Anti-Pill Feedback System</h2>
+              <p class="ds-card-desc">Zero rounded capsule pills anywhere in the system</p>
+            </div>
+          </div>
+          <div class="ds-stack" style="gap:12px">
+            <div class="ds-list-row" style="padding-top:0">
+              <div>
+                <div class="ds-list-title">1. Pure Typographic Mono Deltas</div>
+                <div class="ds-list-meta">Zero border or fill — used for KPI deltas and calm header metadata</div>
+              </div>
+              <div class="ds-row">
+                <span class="ds-delta ds-delta-teal">-3.2% YoY</span>
+                <span class="ds-delta ds-delta-plum">4 remaining</span>
+                <span class="ds-delta ds-delta-muted">All Autopay</span>
+              </div>
+            </div>
+            <div class="ds-list-row">
+              <div>
+                <div class="ds-list-title">2. Inline Status Squares (6×6px, 1px radius)</div>
+                <div class="ds-list-meta">Repeating task &amp; table row statuses</div>
+              </div>
+              <div class="ds-row">
+                <span class="ds-status ds-status-plum"><span class="ds-status-sq"></span>Due Soon</span>
+                <span class="ds-status ds-status-cobalt"><span class="ds-status-sq"></span>Scheduled</span>
+                <span class="ds-status ds-status-teal"><span class="ds-status-sq"></span>Done</span>
+                <span class="ds-status ds-status-muted"><span class="ds-status-sq"></span>Upcoming</span>
+              </div>
+            </div>
+            <div class="ds-list-row">
+              <div>
+                <div class="ds-list-title">3. Sharp 2px Hairline Tags (.ds-tag)</div>
+                <div class="ds-list-meta">Reserved strictly for high-signal alerts &amp; targets</div>
+              </div>
+              <div class="ds-row">
+                <span class="ds-tag">Default</span>
+                <span class="ds-tag ds-tag-teal">Target: 2030</span>
+                <span class="ds-tag ds-tag-plum">Review Q4</span>
+                <span class="ds-tag ds-tag-red">1 restock</span>
+              </div>
+            </div>
+            <div class="ds-list-row" style="display:block">
+              <div class="ds-list-title">4. Squared 2px Category &amp; Progress Bars</div>
+              <div class="ds-cat-bar" title="Navy 58% · Cobalt 22% · Teal 13% · Stone 7%">
+                <div style="width:58%;background:var(--ds-chart-1)"></div>
+                <div style="width:22%;background:var(--ds-chart-2)"></div>
+                <div style="width:13%;background:var(--ds-chart-3)"></div>
+                <div style="width:7%;background:var(--ds-chart-4)"></div>
+              </div>
+              <div class="ds-progress"><div class="ds-progress-fill" style="width:72%;background:var(--ds-teal)"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI Cards & Inline Sparklines -->
+      <section class="ds-grid ds-grid-4">
+        <div class="ds-card ds-kpi">
+          <div class="ds-kpi-top">
+            <span class="ds-kpi-label">Invested Net Worth</span>
+            <span class="ds-delta ds-delta-teal">+14.8% YTD</span>
+          </div>
+          <div class="ds-row" style="justify-content:space-between">
+            <div class="ds-kpi-val">$398.6k</div>
+            <span id="spark1"></span>
+          </div>
+          <div class="ds-kpi-sub">Across 401(k), Roth IRA, HSA &amp; taxable</div>
+        </div>
+        <div class="ds-card ds-kpi">
+          <div class="ds-kpi-top">
+            <span class="ds-kpi-label">Avg Monthly Burn</span>
+            <span class="ds-delta ds-delta-teal">-3.2% YoY</span>
+          </div>
+          <div class="ds-row" style="justify-content:space-between">
+            <div class="ds-kpi-val">$3,418</div>
+            <span id="spark2"></span>
+          </div>
+          <div class="ds-kpi-sub">Trailing 12-month household operating cost</div>
+        </div>
+        <div class="ds-card ds-kpi">
+          <div class="ds-kpi-top">
+            <span class="ds-kpi-label">Savings Rate</span>
+            <span class="ds-delta ds-delta-muted">Target 30%</span>
+          </div>
+          <div class="ds-kpi-val">31.4%</div>
+          <div class="ds-progress"><div class="ds-progress-fill" style="width:78%;background:var(--ds-cobalt)"></div></div>
+          <div class="ds-kpi-sub">$58,000 projected 2026 net additions</div>
+        </div>
+        <div class="ds-card ds-kpi">
+          <div class="ds-kpi-top">
+            <span class="ds-kpi-label">Open Action Items</span>
+            <span class="ds-tag ds-tag-red">1 restock</span>
+          </div>
+          <div class="ds-kpi-val">4</div>
+          <div class="ds-kpi-sub">Next due: HVAC MERV-11 filter (Dec 20)</div>
+        </div>
+      </section>
+
+      <!-- Actions & Form Controls -->
+      <section id="forms" class="ds-grid ds-grid-2">
+        <div class="ds-card">
+          <div class="ds-card-head">
+            <div>
+              <h2 class="ds-card-title">Buttons &amp; Native Overlays</h2>
+              <p class="ds-card-desc">Crisp 120ms transitions, native &lt;dialog&gt; modal, and 0 KB JS Popover API</p>
+            </div>
+          </div>
+          <div class="ds-stack" style="gap:14px">
+            <div class="ds-row">
+              <button type="button" class="ds-btn ds-btn-primary">Primary Action</button>
+              <button type="button" class="ds-btn ds-btn-outline">Outline Action</button>
+              <button type="button" class="ds-btn ds-btn-ghost">Ghost Action</button>
+              <button type="button" class="ds-btn ds-btn-outline ds-btn-sm">Compact Button</button>
+            </div>
+            <div class="ds-row" style="padding-top:10px;border-top:1px solid var(--ds-border)">
+              <button type="button" class="ds-btn ds-btn-outline" data-ds-dialog-open="demoDialog">Open Native &lt;dialog&gt;</button>
+              <button type="button" class="ds-btn ds-btn-outline" popovertarget="demoPopover">Toggle Native Popover</button>
+              <div id="demoPopover" popover class="ds-popover">
+                <div class="ds-card-title" style="font-size:13.5px">Zero-JS Popover API</div>
+                <p class="ds-card-desc" style="margin-top:4px">Built with native HTML <code>popover</code> and styled by <code>.ds-popover</code>. Click outside or press Esc to dismiss.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-card-head">
+            <div>
+              <h2 class="ds-card-title">Form Controls</h2>
+              <p class="ds-card-desc">Native inputs styled with cobalt accent and 6px crisp borders</p>
+            </div>
+          </div>
+          <div class="ds-grid ds-grid-2" style="gap:12px">
+            <div class="ds-field">
+              <div class="ds-field-head"><label class="ds-label" for="fAccount">Account Label</label></div>
+              <input id="fAccount" class="ds-input" type="text" value="Ally HYSA · CapEx Reserve" />
+            </div>
+            <div class="ds-field">
+              <div class="ds-field-head"><label class="ds-label" for="fCategory">Category</label></div>
+              <select id="fCategory" class="ds-select">
+                <option>Housing &amp; Upkeep</option>
+                <option>Retirement Contributions</option>
+                <option>Recurring Utilities</option>
+              </select>
+            </div>
+            <div class="ds-field">
+              <div class="ds-field-head">
+                <label class="ds-label" for="fRate">Target Yield</label>
+                <span class="ds-field-val" id="fRateVal">4.2%</span>
+              </div>
+              <input id="fRate" class="ds-range" type="range" min="1.0" max="7.5" step="0.1" value="4.2" />
+            </div>
+            <div class="ds-field" style="justify-content:center">
+              <label class="ds-check-label">
+                <input type="checkbox" class="ds-checkbox" checked />
+                <span>Auto-rebalance quarterly<span class="ds-helper" style="display:block">Uses native cobalt accent</span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Structured Data: Tabs, Sortable Table, Native Details -->
+      <section id="data" class="ds-grid ds-grid-main">
+        <div class="ds-card">
+          <div class="ds-card-head">
+            <div>
+              <h2 class="ds-card-title">Sortable Financial Table</h2>
+              <p class="ds-card-desc">Click any column header to sort · Right-aligned JetBrains Mono tabular numerals</p>
+            </div>
+            <div class="ds-tabs" id="demoTabs" role="tablist" aria-label="Account view">
+              <button type="button" class="ds-tab is-active" role="tab" aria-controls="panelAccounts">Accounts</button>
+              <button type="button" class="ds-tab" role="tab" aria-controls="panelRules">Allocation Rules</button>
+            </div>
+          </div>
+
+          <div id="panelAccounts" class="ds-tabpanel" role="tabpanel">
+            <div class="ds-table-wrap">
+              <table class="ds-table" data-ds-sortable>
+                <thead>
+                  <tr>
+                    <th><button type="button" class="ds-sort-btn">Account</button></th>
+                    <th><button type="button" class="ds-sort-btn">Status</button></th>
+                    <th class="is-num"><button type="button" class="ds-sort-btn">Balance</button></th>
+                    <th class="is-num"><button type="button" class="ds-sort-btn">Yield</button></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Solo 401(k) · Vanguard</strong></td>
+                    <td><span class="ds-status ds-status-teal"><span class="ds-status-sq"></span>Maxed</span></td>
+                    <td class="is-num">$142,300</td>
+                    <td class="is-num">6.4%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Taxable Brokerage</strong></td>
+                    <td><span class="ds-status ds-status-cobalt"><span class="ds-status-sq"></span>Auto-DCA</span></td>
+                    <td class="is-num">$163,800</td>
+                    <td class="is-num">6.1%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Roth IRA (×2)</strong></td>
+                    <td><span class="ds-status ds-status-teal"><span class="ds-status-sq"></span>Funded</span></td>
+                    <td class="is-num">$74,200</td>
+                    <td class="is-num">6.6%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>HSA Family</strong></td>
+                    <td><span class="ds-status ds-status-plum"><span class="ds-status-sq"></span>Due Soon</span></td>
+                    <td class="is-num">$18,350</td>
+                    <td class="is-num">5.9%</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td>Total Invested</td>
+                    <td></td>
+                    <td class="is-num">$398,650</td>
+                    <td class="is-num">6.3%</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div id="panelRules" class="ds-tabpanel" role="tabpanel" hidden>
+            <p class="ds-muted" style="margin:0">Order of operations: 1) Max HSA Family ($8.5k) &rarr; 2) Max Roth IRA ×2 ($14k) &rarr; 3) Solo 401(k) ($23.5k) &rarr; 4) Taxable Bridge remainder. Switch tabs with Left/Right arrow keys to test WAI-ARIA keyboard navigation.</p>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-card-head">
+            <div>
+              <h2 class="ds-card-title">Native &lt;details&gt; Disclosures</h2>
+              <p class="ds-card-desc">Zero JavaScript · Inspired by calebtuttle.github.io appendix pattern</p>
+            </div>
+          </div>
+          <details class="ds-details" open>
+            <summary>
+              <span class="ds-details-label">CSS Architecture &amp; Cascade Layer</span>
+              <span class="ds-details-toggle" aria-hidden="true">
+                <span class="ds-state-closed">Show</span>
+                <span class="ds-state-open">Hide</span>
+              </span>
+            </summary>
+            <div class="ds-details-body">
+              <p style="margin:0;color:var(--ds-fg-muted)">All tokens, base rules, and semantic <code>.ds-*</code> classes live inside <code>@layer ds</code> with <code>:where()</code> zero-specificity selectors so consumer stylesheets override cleanly without <code>!important</code>.</p>
+            </div>
+          </details>
+          <details class="ds-details">
+            <summary>
+              <span class="ds-details-label">Font Loading &amp; Zero-CLS Fallbacks</span>
+              <span class="ds-details-toggle" aria-hidden="true">
+                <span class="ds-state-closed">Show</span>
+                <span class="ds-state-open">Hide</span>
+              </span>
+            </summary>
+            <div class="ds-details-body">
+              <p style="margin:0;color:var(--ds-fg-muted)"><code>tokens.css</code> registers metric-matched <code>@font-face</code> fallback descriptors (<code>size-adjust</code>, <code>ascent-override</code>, <code>descent-override</code>) for Newsreader, Inter, and JetBrains Mono. Self-host Latin WOFF2 files via <code>css/fonts.css</code>.</p>
+            </div>
+          </details>
+          <details class="ds-details">
+            <summary>
+              <span class="ds-details-label">CVD Palette Verification</span>
+              <span class="ds-details-toggle" aria-hidden="true">
+                <span class="ds-state-closed">Show</span>
+                <span class="ds-state-open">Hide</span>
+              </span>
+            </summary>
+            <div class="ds-details-body">
+              <p style="margin:0;color:var(--ds-fg-muted)">Chart series order (#162C4E &rarr; #2848A9 &rarr; #287980 &rarr; #BDAE9B) maintains monotonic grayscale lightness (L* 18 &rarr; 34 &rarr; 47 &rarr; 72) and high perceptual separation across Deuteranopia, Protanopia, and Tritanopia.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Charts Gallery -->
+      <section id="charts" class="ds-stack">
+        <div class="ds-card">
+          <div class="ds-card-head">
+            <div>
+              <h2 class="ds-card-title">Line + Confidence Band Chart (mountLineBandChart)</h2>
+              <p class="ds-card-desc">Smooth Catmull-Rom p50 median, p10–p90 teal band, dashed crimson threshold, and floating card hover tooltip</p>
+            </div>
+            <span class="ds-tag ds-tag-teal">Target: 2030</span>
+          </div>
+          <div id="demoLineBand"></div>
+        </div>
+
+        <div class="ds-grid ds-grid-2">
+          <div class="ds-card">
+            <div class="ds-card-head">
+              <div>
+                <h2 class="ds-card-title">Stacked Bar Chart (mountStackedBarChart)</h2>
+                <p class="ds-card-desc">CVD-safe 4-series stack with 1px white segment dividers</p>
+              </div>
+            </div>
+            <div id="demoStacked"></div>
+          </div>
+
+          <div class="ds-card">
+            <div class="ds-card-head">
+              <div>
+                <h2 class="ds-card-title">Cash-Flow Waterfall (mountWaterfallChart)</h2>
+                <p class="ds-card-desc">Cumulative cash-flow bridge with dashed connectors and hover details</p>
+              </div>
+              <span class="ds-delta ds-delta-teal">+$58k Net Saved</span>
+            </div>
+            <div id="demoWaterfall"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Native <dialog class="ds-dialog"> -->
+  <dialog id="demoDialog" class="ds-dialog">
+    <div class="ds-dialog-head">
+      <div>
+        <h2 class="ds-card-title">Record Quick Entry</h2>
+        <p class="ds-card-desc">Native HTML &lt;dialog&gt; modal with zero backdrop-filter blur</p>
+      </div>
+      <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" data-ds-dialog-close>Close</button>
+    </div>
+    <div class="ds-dialog-body ds-stack" style="gap:12px">
+      <div class="ds-field">
+        <label class="ds-label" for="dlgTitle">Description</label>
+        <input id="dlgTitle" class="ds-input" type="text" placeholder="e.g., Quarterly water bill" />
+      </div>
+      <div class="ds-field">
+        <label class="ds-label" for="dlgAmount">Amount (USD)</label>
+        <input id="dlgAmount" class="ds-input ds-mono" type="number" step="0.01" placeholder="84.20" />
+      </div>
+    </div>
+    <div class="ds-dialog-foot">
+      <button type="button" class="ds-btn ds-btn-outline" data-ds-dialog-close>Cancel</button>
+      <button type="button" class="ds-btn ds-btn-primary" data-ds-dialog-close>Save Entry</button>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import { initWidgets } from '../js/widgets.js';
+    import {
+      DS_COLORS,
+      mountLineBandChart,
+      mountStackedBarChart,
+      mountWaterfallChart,
+      mountSparkline
+    } from '../charts/index.js';
+
+    initWidgets();
+
+    // Render color token swatches
+    const swatches = [
+      ['--ds-bg', DS_COLORS.bg, 'Canvas'],
+      ['--ds-surface', DS_COLORS.surface, 'Card Surface'],
+      ['--ds-surface-subtle', DS_COLORS.surfaceSubtle, 'Nested Tile'],
+      ['--ds-muted', DS_COLORS.muted, 'Recessed Track'],
+      ['--ds-border', DS_COLORS.border, 'Hairline Border'],
+      ['--ds-fg', DS_COLORS.fg, 'Primary Ink'],
+      ['--ds-fg-muted', DS_COLORS.fgMuted, 'Muted Ink'],
+      ['--ds-primary', DS_COLORS.primary, 'Site Navy · S1'],
+      ['--ds-cobalt', DS_COLORS.cobalt, 'Dayfox Cobalt · S2'],
+      ['--ds-teal', DS_COLORS.teal, 'Dayfox Teal · S3'],
+      ['--ds-stone', DS_COLORS.stone, 'Warm Stone · S4 (Fill)'],
+      ['--ds-crimson', DS_COLORS.crimson, 'Dayfox Crimson · Alert'],
+      ['--ds-plum', DS_COLORS.plum, 'Dayfox Plum'],
+      ['--ds-plum-soft', DS_COLORS.plumSoft, 'Plum Soft · Due Soon']
+    ];
+    document.getElementById('swatchGrid').innerHTML = swatches.map(([token, hex, note]) => `
+      <div class="docs-swatch">
+        <div class="docs-swatch-bar" style="background:${hex}"></div>
+        <div class="docs-swatch-meta">
+          <div style="font-weight:600;color:var(--ds-primary)">${note}</div>
+          <div class="docs-swatch-hex">${token} · ${hex}</div>
+        </div>
+      </div>
+    `).join('');
+
+    // CVD live simulation
+    document.getElementById('cvdSelect').addEventListener('change', (e) => {
+      const root = document.getElementById('docsRoot');
+      root.className = e.target.value === 'normal' ? '' : `docs-cvd-${e.target.value}`;
+    });
+
+    // Live range slider value readout
+    const rateInput = document.getElementById('fRate');
+    const rateVal = document.getElementById('fRateVal');
+    rateInput.addEventListener('input', () => {
+      rateVal.textContent = `${Number(rateInput.value).toFixed(1)}%`;
+    });
+
+    // Sparklines
+    mountSparkline(document.getElementById('spark1'), [342, 349, 355, 351, 368, 376, 384, 391, 398.6], { color: DS_COLORS.teal });
+    mountSparkline(document.getElementById('spark2'), [3610, 3520, 3490, 3580, 3440, 3395, 3425, 3380, 3418], { color: DS_COLORS.cobalt });
+
+    // Line-Band demo
+    const forecastData = [];
+    let p50 = 4420, p10 = 4420, p90 = 4420;
+    for (let i = 0; i <= 10; i++) {
+      forecastData.push({ x: 2026 + i, p10, p50, p90 });
+      p50 = p50 * 1.042 + 4200 - 1650;
+      p90 = p90 * 1.050 + 4200 - 750;
+      p10 = p10 * 1.036 + 4200 - 2750;
+    }
+    mountLineBandChart(document.getElementById('demoLineBand'), {
+      data: forecastData,
+      width: 1060,
+      height: 240,
+      target: { value: 15000, label: '$15k CapEx Target' },
+      tooltipTitle: (d) => `Year ${d.x}`,
+      labels: { p50: 'Median (p50)', p90: 'Low-repair (p90)', p10: 'High-repair (p10)' }
+    });
+
+    // Stacked Bar demo
+    mountStackedBarChart(document.getElementById('demoStacked'), {
+      data: [
+        { m: 'Q1', mort: 6594, groc: 2030, util: 931, rep: 415 },
+        { m: 'Q2', mort: 6594, groc: 2155, util: 805, rep: 670 },
+        { m: 'Q3', mort: 6594, groc: 2165, util: 990, rep: 540 },
+        { m: 'Q4', mort: 6594, groc: 2097, util: 863, rep: 693 }
+      ],
+      labelKey: 'm',
+      series: [
+        { key: 'mort', label: 'Mortgage' },
+        { key: 'groc', label: 'Groceries' },
+        { key: 'util', label: 'Utilities' },
+        { key: 'rep', label: 'Repairs' }
+      ],
+      width: 520,
+      height: 225,
+      barWidth: 44
+    });
+
+    // Waterfall demo
+    mountWaterfallChart(document.getElementById('demoWaterfall'), {
+      items: [
+        { label: 'Gross', value: 185000, kind: 'start', color: DS_COLORS.primary, note: 'Combined household income' },
+        { label: 'Taxes', value: -49000, kind: 'delta', color: DS_COLORS.crimson, note: 'Federal, state & FICA' },
+        { label: 'Housing', value: -34000, kind: 'delta', color: DS_COLORS.slate, note: 'Mortgage, tax & insurance' },
+        { label: 'Living', value: -44000, kind: 'delta', color: DS_COLORS.plumSoft, note: 'Groceries, travel & upkeep' },
+        { label: 'Saved', kind: 'total', color: DS_COLORS.teal, note: '31.4% net savings rate' }
+      ],
+      width: 520,
+      height: 225
+    });
+  </script>
+</body>
+</html>

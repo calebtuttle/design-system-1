@@ -1,0 +1,116 @@
+/* dayfox-ds · Tokens, Density Modes & Metric-Matched Font Fallbacks */
+
+@layer ds.tokens, ds.base, ds.components;
+
+/* Metric-matched local fallbacks prevent CLS while Newsreader / Inter / JetBrains Mono load */
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 97%;
+  ascent-override: 96%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Helvetica Neue");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Menlo"), local("Consolas"), local("Courier New");
+  size-adjust: 100%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@layer ds.tokens {
+  :root {
+    /* Surfaces & Borders */
+    --ds-bg: #F8F6F3;
+    --ds-surface: #FFFFFF;
+    --ds-surface-subtle: #FCFBF9;
+    --ds-muted: #F1ECE6;
+    --ds-border: #E4DDD4;
+    --ds-border-strong: #CFC7BD;
+    --ds-gridline: #EFEAE3;
+
+    /* Ink (WCAG AA >= 4.5:1 on both #FFFFFF and #F8F6F3) */
+    --ds-fg: #1C1A24;
+    --ds-fg-muted: #686272;
+
+    /* Brand & Semantic Palette (CVD-safe, zero orange) */
+    --ds-primary: #162C4E;
+    --ds-primary-hover: #1E3B68;
+    --ds-primary-fg: #FFFFFF;
+    --ds-cobalt: #2848A9;
+    --ds-teal: #287980;
+    --ds-stone: #BDAE9B;        /* Graphical fills ONLY — never use for text */
+    --ds-stone-border: #9E8F7C; /* Pair with 1px border on small stone legend swatches */
+    --ds-crimson: #A5222F;
+    --ds-plum: #3D2B5A;
+    --ds-plum-soft: #643F61;
+    --ds-slate: #485E7D;
+
+    /* Ordered CVD-Safe Chart Series */
+    --ds-chart-1: #162C4E;
+    --ds-chart-2: #2848A9;
+    --ds-chart-3: #287980;
+    --ds-chart-4: #BDAE9B;
+    --ds-chart-alert: #A5222F;
+
+    /* Typography */
+    --ds-font-display: "Newsreader", "Newsreader Fallback", Georgia, serif;
+    --ds-font-sans: "Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ds-font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, SFMono-Regular, monospace;
+
+    /* Geometry, Elevation & Motion */
+    --ds-radius: 6px;
+    --ds-radius-sm: 4px;
+    --ds-radius-tag: 2px;
+    --ds-shadow-xs: 0 1px 2px rgba(22, 44, 78, 0.05);
+    --ds-shadow-float: 0 6px 18px rgba(22, 44, 78, 0.1);
+    --ds-ring: var(--ds-cobalt);
+    --ds-transition: 140ms ease;
+
+    /* Density: Medium (default) */
+    --ds-text-base: 14px;
+    --ds-text-sm: 13px;
+    --ds-text-xs: 12px;
+    --ds-text-mono: 11.5px;
+    --ds-card-pad-y: 18px;
+    --ds-card-pad-x: 20px;
+    --ds-gap: 18px;
+    --ds-gap-sm: 14px;
+    --ds-cell-pad-y: 9px;
+    --ds-cell-pad-x: 10px;
+    --ds-control-pad-y: 7px;
+    --ds-control-pad-x: 13px;
+    --ds-topbar-h: 54px;
+    --ds-container-max: 1200px;
+    --ds-container-pad: 24px;
+  }
+
+  [data-density="compact"] {
+    --ds-text-base: 12.5px;
+    --ds-text-sm: 12px;
+    --ds-text-xs: 11px;
+    --ds-text-mono: 11px;
+    --ds-card-pad-y: 12px;
+    --ds-card-pad-x: 14px;
+    --ds-gap: 12px;
+    --ds-gap-sm: 10px;
+    --ds-cell-pad-y: 6px;
+    --ds-cell-pad-x: 8px;
+    --ds-control-pad-y: 5px;
+    --ds-control-pad-x: 10px;
+    --ds-topbar-h: 46px;
+    font-size: var(--ds-text-base);
+  }
+}

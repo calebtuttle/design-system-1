@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hearth · Household Operations (dayfox-ds Example)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/ds.min.css" />
+</head>
+<body>
+  <header class="ds-topbar">
+    <div class="ds-topbar-inner">
+      <a href="#" class="ds-brand"><span class="ds-brand-mark" aria-hidden="true"></span>Hearth</a>
+      <nav class="ds-nav" aria-label="Primary">
+        <a href="#" class="ds-nav-link is-active" aria-current="page">Overview</a>
+        <a href="#maintenance" class="ds-nav-link">Maintenance</a>
+        <a href="#operating-costs" class="ds-nav-link">Operating Costs</a>
+        <a href="../index.html" class="ds-nav-link">DS Docs</a>
+      </nav>
+      <div class="ds-row">
+        <div class="ds-tabs" role="group" aria-label="Density mode">
+          <button type="button" class="ds-tab is-active" data-ds-density="medium" aria-pressed="true">Medium</button>
+          <button type="button" class="ds-tab" data-ds-density="compact" aria-pressed="false">Compact</button>
+        </div>
+        <button type="button" class="ds-btn ds-btn-outline" data-ds-dialog-open="quickTaskDialog">+ Quick Task</button>
+        <button type="button" class="ds-btn ds-btn-primary" data-ds-dialog-open="receiptDialog">Log Receipt</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ds-container ds-stack">
+    <div class="ds-page-head" style="margin-bottom:2px">
+      <div>
+        <h1 class="ds-page-title">Household Operations &amp; Maintenance</h1>
+        <p class="ds-page-sub">Winter Cycle · 2026 Home Cost Ledger, Seasonal Upkeep &amp; Recurring Bills</p>
+      </div>
+      <span class="ds-head-meta">Reserve Funded <strong>100%</strong></span>
+    </div>
+
+    <!-- KPI Strip -->
+    <section class="ds-grid ds-grid-4">
+      <div class="ds-card ds-kpi">
+        <div class="ds-kpi-top">
+          <span class="ds-kpi-label">Avg Monthly Home Ops</span>
+          <span class="ds-delta ds-delta-teal">-3.2% YoY</span>
+        </div>
+        <div class="ds-kpi-val">$3,418</div>
+        <div class="ds-cat-bar" title="Mortgage 64% · Groceries 20% · Utilities 10% · Maintenance 6%">
+          <div style="width:64%;background:var(--ds-chart-1)"></div>
+          <div style="width:20%;background:var(--ds-chart-2)"></div>
+          <div style="width:10%;background:var(--ds-chart-3)"></div>
+          <div style="width:6%;background:var(--ds-chart-4)"></div>
+        </div>
+        <div class="ds-kpi-sub">Mortgage, utilities, groceries &amp; upkeep</div>
+      </div>
+
+      <div class="ds-card ds-kpi">
+        <div class="ds-kpi-top">
+          <span class="ds-kpi-label">Maintenance Reserve</span>
+          <span class="ds-delta ds-delta-muted">1.2% home val</span>
+        </div>
+        <div class="ds-kpi-val">$4,420</div>
+        <div class="ds-kpi-sub">+$350/mo auto-transfer · Target $4,400</div>
+      </div>
+
+      <div class="ds-card ds-kpi">
+        <div class="ds-kpi-top">
+          <span class="ds-kpi-label">Winter Tasks Open</span>
+          <span class="ds-delta ds-delta-plum" id="openTasksDelta">4 remaining</span>
+        </div>
+        <div class="ds-kpi-val" id="openTasksCount">4</div>
+        <div class="ds-kpi-sub">Next: HVAC MERV-11 filter swap (Dec 20)</div>
+      </div>
+
+      <div class="ds-card ds-kpi">
+        <div class="ds-kpi-top">
+          <span class="ds-kpi-label">Upcoming Bills (14d)</span>
+          <span class="ds-delta ds-delta-muted">4 autopay</span>
+        </div>
+        <div class="ds-kpi-val">$612.40</div>
+        <div class="ds-kpi-sub">Electric, fiber, trash &amp; auto insurance</div>
+      </div>
+    </section>
+
+    <!-- 10-Year Maintenance Reserve Line + Band Forecast -->
+    <section class="ds-card">
+      <div class="ds-card-head" style="margin-bottom:12px">
+        <div>
+          <h2 class="ds-card-title">Maintenance Reserve &amp; CapEx Forecast (10-Year)</h2>
+          <p class="ds-card-desc">Projected reserve balance at 4.2% HYSA yield across low- and high-repair scenarios vs. $15k major-replacement target</p>
+        </div>
+        <div class="ds-row">
+          <span class="ds-tag ds-tag-teal" id="reserveTargetTag">Target: 2030</span>
+          <div class="ds-tabs" id="contribTabs" role="tablist" aria-label="Monthly reserve transfer">
+            <button type="button" class="ds-tab" data-value="250">$250/mo</button>
+            <button type="button" class="ds-tab is-active" data-value="350">$350/mo</button>
+            <button type="button" class="ds-tab" data-value="500">$500/mo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-chart-meta">
+        <div class="ds-legend">
+          <span class="ds-legend-item"><span class="ds-legend-line" style="background:var(--ds-cobalt)"></span>Median Reserve (p50)</span>
+          <span class="ds-legend-item"><span class="ds-legend-swatch" style="background:rgba(40,121,128,0.28);border:1px solid rgba(40,121,128,0.55)"></span>p10–p90 Repair Band</span>
+          <span class="ds-legend-item"><span class="ds-legend-line-dashed"></span>$15k Major CapEx Target</span>
+        </div>
+        <span class="ds-mono ds-muted" style="font-size:11.5px" id="forecastSummary"></span>
+      </div>
+
+      <div id="reserveChartHost"></div>
+    </section>
+
+    <!-- Main Split: Stacked Bar + Seasonal Maintenance Log -->
+    <section class="ds-grid ds-grid-main">
+      <div id="operating-costs" class="ds-card">
+        <div class="ds-card-head">
+          <div>
+            <h2 class="ds-card-title">Monthly Household Operating Cost (2026)</h2>
+            <p class="ds-card-desc">Fixed mortgage vs. variable utilities, groceries, and repair outlays</p>
+          </div>
+          <div class="ds-legend">
+            <span class="ds-legend-item"><span class="ds-legend-swatch" style="background:var(--ds-chart-1)"></span>Mortgage</span>
+            <span class="ds-legend-item"><span class="ds-legend-swatch" style="background:var(--ds-chart-2)"></span>Groceries</span>
+            <span class="ds-legend-item"><span class="ds-legend-swatch" style="background:var(--ds-chart-3)"></span>Utilities</span>
+            <span class="ds-legend-item"><span class="ds-legend-swatch ds-legend-swatch-stone"></span>Repairs</span>
+          </div>
+        </div>
+        <div id="opsChartHost"></div>
+      </div>
+
+      <div id="maintenance" class="ds-card">
+        <div class="ds-card-head">
+          <div>
+            <h2 class="ds-card-title">Seasonal Maintenance Log</h2>
+            <p class="ds-card-desc">Preventive schedule for home &amp; vehicles</p>
+          </div>
+          <div class="ds-tabs" id="taskFilterTabs" role="tablist" aria-label="Filter maintenance tasks">
+            <button type="button" class="ds-tab is-active" data-value="all">All</button>
+            <button type="button" class="ds-tab" data-value="open">Open</button>
+            <button type="button" class="ds-tab" data-value="done">Done</button>
+          </div>
+        </div>
+        <div id="taskList"></div>
+      </div>
+    </section>
+
+    <!-- Bottom Row: Recurring Bills + Supplies -->
+    <section class="ds-grid ds-grid-2">
+      <div class="ds-card">
+        <div class="ds-card-head">
+          <div>
+            <h2 class="ds-card-title">Upcoming Recurring Bills</h2>
+            <p class="ds-card-desc">Next 30 days · Synced to Ally Checking</p>
+          </div>
+          <span class="ds-delta ds-delta-teal">All Autopay</span>
+        </div>
+        <div>
+          <div class="ds-list-row">
+            <div>
+              <div class="ds-list-title">Municipal Water &amp; Sewer</div>
+              <div class="ds-list-meta">Due Dec 19 · Bi-monthly</div>
+            </div>
+            <span class="ds-mono" style="font-weight:500;color:var(--ds-primary)">$84.20</span>
+          </div>
+          <div class="ds-list-row">
+            <div>
+              <div class="ds-list-title">Fiber Gigabit Internet</div>
+              <div class="ds-list-meta">Due Dec 22 · Monthly</div>
+            </div>
+            <span class="ds-mono" style="font-weight:500;color:var(--ds-primary)">$70.00</span>
+          </div>
+          <div class="ds-list-row">
+            <div>
+              <div class="ds-list-title">Home &amp; Auto Insurance Bundle</div>
+              <div class="ds-list-meta">Due Dec 28 · Monthly escrow</div>
+            </div>
+            <span class="ds-mono" style="font-weight:500;color:var(--ds-primary)">$218.20</span>
+          </div>
+          <div class="ds-list-row">
+            <div>
+              <div class="ds-list-title">Natural Gas Heating</div>
+              <div class="ds-list-meta">Due Jan 03 · Winter peak est.</div>
+            </div>
+            <span class="ds-mono" style="font-weight:500;color:var(--ds-primary)">$142.00</span>
+          </div>
+        </div>
+        <details class="ds-details" style="margin-top:14px">
+          <summary>
+            <span class="ds-details-label">Annual Escrow &amp; Tax Breakdown</span>
+            <span class="ds-details-toggle" aria-hidden="true">
+              <span class="ds-state-closed">Show</span>
+              <span class="ds-state-open">Hide</span>
+            </span>
+          </summary>
+          <div class="ds-details-body">
+            <div class="ds-list-row">
+              <span class="ds-muted">Property Tax (County)</span>
+              <span class="ds-mono">$4,320 / yr</span>
+            </div>
+            <div class="ds-list-row">
+              <span class="ds-muted">Homeowners Hazard Policy</span>
+              <span class="ds-mono">$1,640 / yr</span>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-card-head">
+          <div>
+            <h2 class="ds-card-title">Home Supplies &amp; Consumables</h2>
+            <p class="ds-card-desc">Tracked bulk staples &amp; replacement parts</p>
+          </div>
+          <span class="ds-tag ds-tag-red">1 restock</span>
+        </div>
+        <div class="ds-grid ds-grid-2" style="gap:10px">
+          <div class="ds-card-subtle">
+            <div class="ds-row" style="justify-content:space-between;font-size:13px;font-weight:500">
+              <span>HVAC 16×25×4 Filters</span>
+              <span class="ds-tag ds-tag-red">1 left</span>
+            </div>
+            <div class="ds-progress"><div class="ds-progress-fill" style="width:20%;background:var(--ds-crimson)"></div></div>
+          </div>
+          <div class="ds-card-subtle">
+            <div class="ds-row" style="justify-content:space-between;font-size:13px;font-weight:500">
+              <span>Water Softener Salt</span>
+              <span class="ds-mono ds-muted" style="font-size:11.5px">3 bags</span>
+            </div>
+            <div class="ds-progress"><div class="ds-progress-fill" style="width:75%;background:var(--ds-cobalt)"></div></div>
+          </div>
+          <div class="ds-card-subtle">
+            <div class="ds-row" style="justify-content:space-between;font-size:13px;font-weight:500">
+              <span>Whole-Bean Coffee</span>
+              <span class="ds-mono ds-muted" style="font-size:11.5px">~6 days</span>
+            </div>
+            <div class="ds-progress"><div class="ds-progress-fill" style="width:35%;background:var(--ds-stone)"></div></div>
+          </div>
+          <div class="ds-card-subtle">
+            <div class="ds-row" style="justify-content:space-between;font-size:13px;font-weight:500">
+              <span>Smoke Detector 9V</span>
+              <span class="ds-mono ds-muted" style="font-size:11.5px">6 spare</span>
+            </div>
+            <div class="ds-progress"><div class="ds-progress-fill" style="width:90%;background:var(--ds-primary)"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick Task Modal -->
+  <dialog id="quickTaskDialog" class="ds-dialog">
+    <div class="ds-dialog-head">
+      <div>
+        <h2 class="ds-card-title">Add Maintenance Task</h2>
+        <p class="ds-card-desc">Appends immediately to the seasonal log</p>
+      </div>
+      <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" data-ds-dialog-close>Close</button>
+    </div>
+    <form id="quickTaskForm">
+      <div class="ds-dialog-body ds-stack" style="gap:12px">
+        <div class="ds-field">
+          <label class="ds-label" for="newTaskTitle">Task</label>
+          <input id="newTaskTitle" class="ds-input" type="text" required value="Check attic ridge vent & weatherstripping" />
+        </div>
+        <div class="ds-field">
+          <label class="ds-label" for="newTaskMeta">Schedule Note</label>
+          <input id="newTaskMeta" class="ds-input" type="text" value="Winter checklist · Due Jan 10" />
+        </div>
+      </div>
+      <div class="ds-dialog-foot">
+        <button type="button" class="ds-btn ds-btn-outline" data-ds-dialog-close>Cancel</button>
+        <button type="submit" class="ds-btn ds-btn-primary">Add Task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Log Receipt Modal -->
+  <dialog id="receiptDialog" class="ds-dialog">
+    <div class="ds-dialog-head">
+      <div>
+        <h2 class="ds-card-title">Log Home Receipt</h2>
+        <p class="ds-card-desc">Record an operating or repair expense</p>
+      </div>
+      <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" data-ds-dialog-close>Close</button>
+    </div>
+    <div class="ds-dialog-body ds-stack" style="gap:12px">
+      <div class="ds-field">
+        <label class="ds-label" for="recVendor">Vendor</label>
+        <input id="recVendor" class="ds-input" type="text" placeholder="e.g., Ace Hardware" />
+      </div>
+      <div class="ds-grid ds-grid-2" style="gap:10px">
+        <div class="ds-field">
+          <label class="ds-label" for="recCat">Category</label>
+          <select id="recCat" class="ds-select">
+            <option>Repairs</option>
+            <option>Utilities</option>
+            <option>Groceries</option>
+          </select>
+        </div>
+        <div class="ds-field">
+          <label class="ds-label" for="recAmt">Amount</label>
+          <input id="recAmt" class="ds-input ds-mono" type="number" step="0.01" placeholder="48.50" />
+        </div>
+      </div>
+    </div>
+    <div class="ds-dialog-foot">
+      <button type="button" class="ds-btn ds-btn-outline" data-ds-dialog-close>Cancel</button>
+      <button type="button" class="ds-btn ds-btn-primary" data-ds-dialog-close>Save Receipt</button>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import { initWidgets, closeDialog } from '../../js/widgets.js';
+    import { mountLineBandChart, mountStackedBarChart } from '../../charts/index.js';
+
+    initWidgets();
+
+    // 1. 10-Year Maintenance Reserve Forecast
+    let monthlyTransfer = 350;
+    const reserveChart = mountLineBandChart(document.getElementById('reserveChartHost'), {
+      data: [],
+      width: 1100,
+      height: 255,
+      target: { value: 15000, label: '$15k CapEx Target' },
+      tooltipTitle: (d) => `Year ${d.x}`,
+      labels: { p50: 'Median (p50)', p90: 'Low-repair (p90)', p10: 'High-repair (p10)' }
+    });
+
+    function updateReserve() {
+      const START = 4420;
+      const TARGET = 15000;
+      const YIELD = 0.042;
+      const annualAdd = monthlyTransfer * 12;
+
+      const data = [];
+      let p50 = START, p10 = START, p90 = START;
+      let hitYear = null;
+
+      for (let i = 0; i <= 10; i++) {
+        const yr = 2026 + i;
+        data.push({ x: yr, p10, p50, p90 });
+        if (hitYear === null && p50 >= TARGET) hitYear = yr;
+        p50 = Math.max(1200, p50 * (1 + YIELD) + annualAdd - 1650);
+        p90 = Math.max(1800, p90 * (1 + YIELD + 0.008) + annualAdd - 750);
+        p10 = Math.max(500, p10 * (1 + YIELD - 0.006) + annualAdd - 2750);
+      }
+
+      const last = data[data.length - 1];
+      document.getElementById('forecastSummary').textContent =
+        `2036 Median: $${(last.p50 / 1000).toFixed(1)}k · Range $${(last.p10 / 1000).toFixed(1)}k–$${(last.p90 / 1000).toFixed(1)}k`;
+
+      const tag = document.getElementById('reserveTargetTag');
+      if (hitYear) {
+        tag.textContent = `Target: ${hitYear}`;
+        tag.className = 'ds-tag ds-tag-teal';
+      } else {
+        tag.textContent = 'Target > 2036';
+        tag.className = 'ds-tag ds-tag-plum';
+      }
+
+      reserveChart.update({ data });
+    }
+
+    document.getElementById('contribTabs').addEventListener('ds:tab-change', (e) => {
+      monthlyTransfer = Number(e.detail.value);
+      updateReserve();
+    });
+    updateReserve();
+
+    // 2. Monthly Household Operating Cost (Stacked Bar)
+    const monthlyOps = [
+      { m: 'Jan', mort: 2198, groc: 680, util: 345, rep: 120 },
+      { m: 'Feb', mort: 2198, groc: 640, util: 318, rep: 85 },
+      { m: 'Mar', mort: 2198, groc: 710, util: 268, rep: 210 },
+      { m: 'Apr', mort: 2198, groc: 695, util: 240, rep: 420 },
+      { m: 'May', mort: 2198, groc: 720, util: 255, rep: 160 },
+      { m: 'Jun', mort: 2198, groc: 740, util: 310, rep: 90 },
+      { m: 'Jul', mort: 2198, groc: 760, util: 365, rep: 140 },
+      { m: 'Aug', mort: 2198, groc: 715, util: 350, rep: 290 },
+      { m: 'Sep', mort: 2198, groc: 690, util: 275, rep: 110 },
+      { m: 'Oct', mort: 2198, groc: 705, util: 245, rep: 380 },
+      { m: 'Nov', mort: 2198, groc: 750, util: 290, rep: 145 },
+      { m: 'Dec', mort: 2198, groc: 642, util: 328, rep: 168 }
+    ];
+
+    mountStackedBarChart(document.getElementById('opsChartHost'), {
+      data: monthlyOps,
+      labelKey: 'm',
+      yMax: 4200,
+      barWidth: 28,
+      series: [
+        { key: 'mort', label: 'Mortgage' },
+        { key: 'groc', label: 'Groceries' },
+        { key: 'util', label: 'Utilities' },
+        { key: 'rep', label: 'Repairs' }
+      ]
+    });
+
+    // 3. Seasonal Maintenance Checklist
+    const tasks = [
+      { id: 1, title: 'Replace HVAC MERV-11 air filter', meta: 'Every 90 days · Due Dec 20', status: 'Due Soon', tone: 'plum', done: false },
+      { id: 2, title: 'Flush tankless water heater (vinegar loop)', meta: 'Annual · Due Jan 05', status: 'Scheduled', tone: 'cobalt', done: false },
+      { id: 3, title: 'Subaru 45,000-mile oil & tire rotation', meta: 'Mileage 44,720 · Due Dec 28', status: 'Due Soon', tone: 'plum', done: false },
+      { id: 4, title: 'Insulate exterior hose bibs before freeze', meta: 'Winter prep · Completed Dec 10', status: 'Done', tone: 'teal', done: true },
+      { id: 5, title: 'Clean second-story gutters & downspouts', meta: 'Late autumn · Completed Nov 29', status: 'Done', tone: 'teal', done: true },
+      { id: 6, title: 'Test sump pump & backup battery', meta: 'Semi-annual · Due Jan 15', status: 'Upcoming', tone: 'muted', done: false }
+    ];
+    let taskFilter = 'all';
+
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      const filtered = tasks.filter((t) => (taskFilter === 'open' ? !t.done : taskFilter === 'done' ? t.done : true));
+      const openCount = tasks.filter((t) => !t.done).length;
+      document.getElementById('openTasksCount').textContent = openCount;
+      document.getElementById('openTasksDelta').textContent = `${openCount} remaining`;
+
+      list.innerHTML = filtered.map((t) => {
+        const lbl = t.done ? 'Done' : t.status;
+        const tone = t.done ? 'teal' : t.tone;
+        return `
+          <div class="ds-list-row ${t.done ? 'is-completed' : ''}">
+            <label class="ds-check-label">
+              <input class="ds-checkbox" type="checkbox" data-task-id="${t.id}" ${t.done ? 'checked' : ''} />
+              <div>
+                <div class="ds-list-title">${t.title}</div>
+                <div class="ds-list-meta">${t.meta}</div>
+              </div>
+            </label>
+            <span class="ds-status ds-status-${tone}"><span class="ds-status-sq"></span>${lbl}</span>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-task-id]').forEach((chk) => {
+        chk.addEventListener('change', () => {
+          const item = tasks.find((x) => x.id === Number(chk.dataset.taskId));
+          if (item) item.done = chk.checked;
+          renderTasks();
+        });
+      });
+    }
+
+    document.getElementById('taskFilterTabs').addEventListener('ds:tab-change', (e) => {
+      taskFilter = e.detail.value;
+      renderTasks();
+    });
+
+    document.getElementById('quickTaskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('newTaskTitle').value.trim();
+      const meta = document.getElementById('newTaskMeta').value.trim() || 'Added today';
+      if (!title) return;
+      tasks.unshift({ id: Date.now(), title, meta, status: 'Scheduled', tone: 'cobalt', done: false });
+      renderTasks();
+      closeDialog('quickTaskDialog');
+    });
+
+    renderTasks();
+  </script>
+</body>
+</html>
