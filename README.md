@@ -1,6 +1,6 @@
 # dayfox-ds
 
-A lightweight, high-performance personal design system and component library inspired by the **Dayfox Crisp** terminal theme and [calebtuttle.github.io](https://calebtuttle.github.io/).
+A lightweight, high-performance personal design system and component library inspired by the **Dayfox** terminal theme and [calebtuttle.github.io](https://calebtuttle.github.io/).
 
 ## Core Principles
 

@@ -1,7 +1,7 @@
 {
   "name": "dayfox-ds",
   "version": "0.1.0",
-  "description": "Lightweight, CVD-safe personal design system and component library inspired by Dayfox Crisp and calebtuttle.github.io",
+  "description": "Lightweight, CVD-safe personal design system and component library inspired by Dayfox and calebtuttle.github.io",
   "type": "module",
   "license": "MIT",
   "sideEffects": [
